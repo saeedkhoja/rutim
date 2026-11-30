@@ -164,5 +164,6 @@ export const T = {
     about: 'RUTIM electric — bir fazali kuchlanish stabilizatorlari. Do‘konlar uchun diler narxlari.',
     inn: 'STIR',
     rights: 'Barcha huquqlar himoyalangan.',
+    other: 'Uyingiz uchun stabilizator kerakmi?',
   },
 }

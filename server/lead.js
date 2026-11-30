@@ -10,6 +10,9 @@ export function parseLead(body) {
     city: str(body?.city, 60),
     shopType: str(body?.shopType, 60),
     model: str(body?.model, 40),
+    segment: body?.segment === 'b2c' ? 'b2c' : 'b2b',
+    purpose: str(body?.purpose, 60),
+    appliances: str(body?.appliances, 300),
     page: str(body?.page, 300),
     utm: str(body?.utm, 600),
   }
@@ -18,15 +21,17 @@ export function parseLead(body) {
 }
 
 export function leadMessage(l) {
+  const b2c = l.segment === 'b2c'
   const lines = [
-    '<b>🔌 Yangi ariza — RUTIM diler narxlari</b>',
+    b2c ? '<b>🏠 Yangi ariza — RUTIM, uy uchun (B2C, donalab)</b>' : '<b>🔌 Yangi ariza — RUTIM diler narxlari (B2B)</b>',
     '',
     `👤 <b>${esc(l.name)}</b>`,
     `📞 ${esc(l.phone)}`,
     `📍 ${esc(l.city)}`,
-    `🏪 Do‘kon turi: ${esc(l.shopType || '—')}`,
+    b2c ? `🎯 Nima uchun: ${esc(l.purpose || '—')}` : `🏪 Do‘kon turi: ${esc(l.shopType || '—')}`,
   ]
   if (l.model) lines.push(`🔋 Model: ${esc(l.model)}`)
+  if (l.appliances) lines.push(`🔌 Texnika: ${esc(l.appliances)}`)
   lines.push('', `🌐 ${esc(l.page)}`)
   const utm = [...new URLSearchParams(l.utm)]
   if (utm.length) lines.push('📊 UTM:', ...utm.map(([k, v]) => `   ${esc(k)}: ${esc(v)}`))

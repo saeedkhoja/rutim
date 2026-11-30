@@ -26,12 +26,27 @@ export function getUtm() {
   return new URLSearchParams(data).toString()
 }
 
-export async function sendLead(payload) {
-  const res = await fetch(CONFIG.leadEndpoint, {
+const FALLBACK_ENDPOINT = '/api/lead'
+
+async function post(url, payload) {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   })
-  if (!res.ok) throw new Error(`lead ${res.status}`)
-  return res.json()
+  if (!res.ok) throw new Error(`lead ${res.status} (${url})`)
+  return res.json().catch(() => ({ ok: true }))
+}
+
+// Avval asosiy backendga (VITE_LEAD_ENDPOINT) yuboramiz. U ishlamasa (masalan, backend yopilgan — 403/5xx
+// yoki tarmoq xatosi), saytning o‘z /api/lead funksiyasini sinaymiz: Vercel’da TELEGRAM_BOT_TOKEN va
+// TELEGRAM_CHAT_ID berilgan bo‘lsa, ariza baribir Telegram guruhga yetib boradi.
+export async function sendLead(payload) {
+  try {
+    return await post(CONFIG.leadEndpoint, payload)
+  } catch (err) {
+    if (CONFIG.leadEndpoint === FALLBACK_ENDPOINT) throw err
+    console.warn('[lead] asosiy manzil ishlamadi, zaxira /api/lead sinab ko‘rilmoqda:', err.message)
+    return post(FALLBACK_ENDPOINT, payload)
+  }
 }

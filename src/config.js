@@ -14,6 +14,8 @@ export const CONFIG = {
   minOrder: '', // [MIN_ORDER], masalan: '5 dona'
   deliveryTime: '', // [DELIVERY_TIME], masalan: '1–3 kun'
   warranty: '', // [WARRANTY], masalan: '12 oylik'
+  // B2C (/b2c) FAQ: "Yetkazib berasizmi?" javobi. Bo‘sh bo‘lsa — "shartlarini mutaxassis aytadi".
+  b2cDelivery: '', // masalan: 'Ha, Toshkent bo‘ylab 1 kunda, viloyatlarga 2–3 kunda.'
 
   // Meta Pixel ID: .env dagi PIXEL_ID (yoki eski nomi VITE_META_PIXEL_ID)
   metaPixelId: import.meta.env.PIXEL_ID || import.meta.env.VITE_META_PIXEL_ID || '',

@@ -1,4 +1,23 @@
-# RUTIM — do‘konlar uchun diler landingi (React + Vite)
+# RUTIM — landinglar (React + Vite)
+
+Ikki sahifa, ikkalasining maqsadi — **ariza qoldirish**:
+
+| Manzil | Kim uchun | Fayllar |
+|---|---|---|
+| `/` va `/b2b` | Do‘konlar (B2B, diler narxi) | `index.html`, `src/main.jsx`, `src/App.jsx`, `src/copy.js` |
+| `/b2c` | Uy uchun, donalab xaridorlar (B2C) | `b2c.html`, `src/b2c/` (`App.jsx`, `Sections.jsx`, `copy.js`, `b2c.css`) |
+
+Umumiy qismlar (forma, katalog modali, header/footer, ikonlar, mahsulotlar) — `src/components/` va `src/data/`.
+Vercel’da `/b2b` va `/b2c` manzillari `vercel.json → rewrites` orqali ishlaydi.
+
+### B2C sahifa (`/b2c`)
+
+Hero (logo belgisi + jonli kuchlanish) → brend lentasi → "Nega kerak" (jonli monitor) → **quvvat tanlagich**
+(texnikani belgilaysiz — mos model chiqadi va formaga qo‘yiladi) → Nega RUTIM → Modellar (filtr) → 3 qadam → Savollar → Ariza.
+Ariza Telegram’ga "uy uchun (B2C)" belgisi, maqsad (kvartira, kotel…) va tanlagichdagi texnika ro‘yxati bilan boradi.
+`PRICES[].retailPrice` to‘ldirilsa, B2C katalogida narx ko‘rinadi. Yetkazish javobi — `CONFIG.b2cDelivery`.
+
+## B2B — do‘konlar uchun diler landingi
 
 Do‘kon egalariga taklif: RUTIM stabilizatorlarini **diler narxida** oling, har bir sotuvdan foyda qiling,
 60 kunlik almashtirish kafolati va bepul yetkazish. Saytning bitta maqsadi — tashrif buyuruvchi **ariza qoldirsin**.
@@ -41,7 +60,7 @@ Matnlar — `src/copy.js`.
 | `TELEGRAM_BOT_TOKEN` | Arizalar menejerlar chatiga shu bot orqali keladi (@BotFather) |
 | `TELEGRAM_CHAT_ID` | Arizalar keladigan chat yoki guruh ID |
 | `PIXEL_ID` | Meta Pixel: `PageView` (ochilganda), `InitiateCheckout` (model narxi so‘ralganda), `Lead` (ariza yuborilganda) |
-| `VITE_LEAD_ENDPOINT` | Arizani backend orqali yuborish: `https://<backend>/leads/rutim` (ixtiyoriy; bo‘sh bo‘lsa `/api/lead`) |
+| `VITE_LEAD_ENDPOINT` | Arizani backend orqali yuborish (ixtiyoriy; bo‘sh bo‘lsa `/api/lead`). Production’da `/api/leads/rutim` → Vercel proksi → `https://calora.uz/api/leads/rutim`. Backend ishlamasa, forma zaxira sifatida `/api/lead` ni sinaydi |
 | `VITE_PHONE` | Saytda ko‘rsatiladigan telefon (ixtiyoriy) |
 
 Reklama havolasiga UTM qo‘shsangiz (`?utm_source=instagram&utm_campaign=...`), ular sessionStorage’da saqlanadi

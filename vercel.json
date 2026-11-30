@@ -2,7 +2,11 @@
   "rewrites": [
     {
       "source": "/api/leads/rutim",
-      "destination": "https://staging.calora.uz/api/leads/rutim"
-    }
+      "destination": "https://calora.uz/api/leads/rutim"
+    },
+    { "source": "/b2b", "destination": "/index.html" },
+    { "source": "/b2b/", "destination": "/index.html" },
+    { "source": "/b2c", "destination": "/b2c.html" },
+    { "source": "/b2c/", "destination": "/b2c.html" }
   ]
 }

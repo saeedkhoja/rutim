@@ -6,11 +6,11 @@ import Icon from './Icon'
 
 // Mobil ekranda pastda doimiy "Diler narxlarini olish" tugmasi.
 // Hero’dagi tugma yoki ariza formasi ekranda bo‘lganda yashirinadi.
-export function MobileBar() {
+export function MobileBar({ label = T.nav.cta, watch = ['hero-cta', 'lead'] }) {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const els = ['hero-cta', 'lead'].map((id) => document.getElementById(id)).filter(Boolean)
+    const els = watch.map((id) => document.getElementById(id)).filter(Boolean)
     if (!els.length || !('IntersectionObserver' in window)) { setShow(true); return }
     const seen = new Map()
     const io = new IntersectionObserver((entries) => {
@@ -19,24 +19,26 @@ export function MobileBar() {
     })
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className={`mobile-bar ${show ? 'is-visible' : ''}`}>
       <button type="button" className="btn btn--primary btn--block" onClick={() => scrollToId('lead')}>
-        {T.nav.cta} <Icon name="arrow" size={18} />
+        {label} <Icon name="arrow" size={18} />
       </button>
     </div>
   )
 }
 
-export function Footer() {
+// about — logotip ostidagi matn; other — boshqa sahifaga havola { href, label } (B2B ↔ B2C)
+export function Footer({ about = T.footer.about, other = { href: '/b2c', label: T.footer.other } }) {
   return (
     <footer className="footer">
       <div className="container footer__row">
         <div>
           <img src="/brand/logo-light.png" alt="RUTIM electric" width="150" height="41" loading="lazy" />
-          <p>{T.footer.about}</p>
+          <p>{about}</p>
+          {other && <a className="footer__other" href={other.href}>{other.label} <Icon name="arrow" size={16} /></a>}
         </div>
         <ul>
           {CONFIG.phone && <li><a href={phoneHref()}><Icon name="phone" size={16} /> {CONFIG.phone}</a></li>}

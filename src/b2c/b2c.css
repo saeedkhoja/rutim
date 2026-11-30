@@ -1,0 +1,404 @@
+/* ==========================================================================
+   B2C (/b2c) — uy uchun sahifa. Umumiy tugma, forma, kartochka va modal uslublari — src/styles.css.
+   Mahsulot rasmlari foni #efefef: rasmlar shu rangdagi doira/kartochkada "darken" bilan eriydi.
+   ========================================================================== */
+
+.bc-btn-outline { background: transparent; color: #fff; border-color: rgb(255 255 255 / .28); }
+.bc-btn-outline:hover { border-color: #fff; background: rgb(255 255 255 / .06); }
+
+/* Header (qorong‘i variant) */
+.header--dark { background: rgb(11 12 15 / .55); color: #fff; }
+.header--dark.is-scrolled { background: rgb(11 12 15 / .92); box-shadow: 0 1px 0 #1f2228; }
+.header--dark .header__nav a { color: #c3c7cf; }
+.header--dark .header__nav a:hover { color: #fff; }
+.header__switch {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+  font-weight: 800; font-size: 14px; color: #c3c7cf; border: 1.5px solid rgb(255 255 255 / .16); transition: color .2s, border-color .2s;
+}
+.header__switch:hover { color: #fff; border-color: rgb(255 255 255 / .45); }
+
+/* Hero — sodda: bitta xabar, bitta mahsulot, bitta tinch harakatlanuvchi "tok chizig‘i".
+   Elementlar yuklanganda navbat bilan paydo bo‘ladi (.bc-rise, --d — kechikish). */
+.bc-hero {
+  position: relative; overflow: hidden; background: #0b0c0f; color: #fff;
+  margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 64px) 0 96px;
+}
+.bc-hero__grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.bc-hero__grid > * { min-width: 0; }
+.bc-rise { animation: bc-rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+@keyframes bc-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes bc-fade { from { opacity: 0; } }
+
+.bc-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 700; color: #c3c7cf; }
+.bc-eyebrow i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgb(226 36 38 / .2); }
+.bc-hero__title { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4vw, 54px); line-height: 1.06; letter-spacing: -0.035em; }
+.bc-hero__title > span { display: block; }
+.bc-hero__title .accent { color: #ff4245; }
+.bc-hero__lead { margin-top: 22px; font-size: 18px; line-height: 1.6; color: #a4a9b3; max-width: 520px; }
+.bc-hero__cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.bc-hero .btn--primary { animation: none; }
+.bc-hero__pick {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; font-weight: 800; font-size: 16px; color: #fff;
+  border-bottom: 1.5px solid rgb(255 255 255 / .25); transition: border-color .2s, gap .2s;
+}
+@media (hover: hover) { .bc-hero__pick:hover { border-color: #fff; gap: 12px; } }
+.bc-hero__meta { margin-top: 40px; display: flex; flex-wrap: wrap; row-gap: 6px; font-size: 14px; font-weight: 600; color: #7d838e; }
+.bc-hero__meta li + li::before {
+  content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 12px; border-radius: 50%; background: #4a4f59; vertical-align: middle;
+}
+
+/* Sahna: mahsulot doirasi + uning ostidagi tok chizig‘i. Kvadrat: doira 68% (pastki cheti 70% da),
+   chiziq markazi ham 70% da, o‘rtada RUTIM belgisi. */
+.bc-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; justify-self: end; }
+.bc-stage__glow {
+  position: absolute; left: 5%; top: -9%; width: 90%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(226 36 38 / .26), transparent 72%); animation: bc-fade 1.6s ease .2s both;
+}
+.bc-stage__orb {
+  position: absolute; z-index: 1; left: 16%; top: 2%; width: 68%; aspect-ratio: 1; overflow: hidden; border-radius: 50%;
+  display: grid; place-items: center; background: var(--photo);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / .9), 0 0 0 14px rgb(255 255 255 / .03);
+  animation: bc-orb-in 1s cubic-bezier(.2, .7, .2, 1) .15s both;
+}
+@keyframes bc-orb-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+.bc-stage__orb img { height: 92%; width: auto; margin-top: 12%; mix-blend-mode: darken; }
+
+.bc-stage__wave {
+  position: absolute; left: 0; right: 0; top: 61.67%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  animation: bc-draw 1.3s cubic-bezier(.6, 0, .2, 1) .6s both;
+}
+@keyframes bc-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.bc-wave { display: block; width: 100%; height: auto; overflow: visible; }
+.bc-wave__in { fill: none; stroke: #ff4a4d; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; animation: bc-zig 1.8s linear infinite; }
+@keyframes bc-zig { to { transform: translateX(-150px); } }
+.bc-wave__out { stroke: #6fc3ff; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 6px rgb(111 195 255 / .7)); }
+.bc-wave__pulse {
+  stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 320;
+  filter: drop-shadow(0 0 5px #fff); animation: bc-pulse 2.2s linear 1.9s infinite both;
+}
+@keyframes bc-pulse { from { stroke-dashoffset: 34; } to { stroke-dashoffset: -300; } }
+
+.bc-stage__seal {
+  position: absolute; z-index: 2; left: 50%; top: 70%; width: 13%; min-width: 48px; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; background: var(--red); transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px #0b0c0f, 0 14px 30px -8px rgb(226 36 38 / .9);
+  animation: bc-seal-in .7s cubic-bezier(.3, 1.4, .5, 1) .5s both;
+}
+@keyframes bc-seal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } }
+.bc-stage__seal img { width: 46%; height: auto; filter: brightness(0) invert(1); }
+.bc-stage__seal::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(226 36 38 / .55);
+  animation: bc-ping 3.4s ease-out 2s infinite both;
+}
+@keyframes bc-ping { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(1.9); opacity: 0; } }
+
+.bc-stage__label { position: absolute; top: 80%; margin: 0; animation: bc-fade .7s ease 1.5s both; }
+.bc-stage__label small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7d838e; }
+.bc-stage__label b { display: block; margin-top: 2px; font-family: var(--display); font-weight: 600; font-size: 20px; }
+.bc-stage__label--in { left: 6%; }
+.bc-stage__label--in b { color: #ff5a5d; }
+.bc-stage__label--out { right: 6%; text-align: right; }
+.bc-stage__label--out b { color: #6fc3ff; }
+
+/* Brend lentasi — tekis va sekin (ko‘zni charchatmasin) */
+.bc-ticker-wrap { overflow: hidden; }
+.bc-ticker { overflow: hidden; background: var(--red); color: #fff; padding: 13px 0; }
+.bc-ticker__track { display: flex; width: max-content; animation: bc-marquee 60s linear infinite; }
+.bc-ticker__row { display: flex; }
+.bc-ticker li {
+  display: flex; align-items: center; gap: 12px; padding: 0 22px; white-space: nowrap;
+  font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .02em; text-transform: uppercase;
+}
+.bc-ticker img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
+@keyframes bc-marquee { to { transform: translateX(-50%); } }
+
+/* Muammo */
+.bc-problem { background: var(--paper); }
+.bc-problem__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; align-items: stretch; }
+.bc-risks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bc-risk { position: relative; overflow: hidden; padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.bc-risk::after {
+  content: ''; position: absolute; right: -18px; bottom: -18px; width: 84px; height: 84px; opacity: .06;
+  background: url(/brand/mark-hd.webp) no-repeat center / contain;
+}
+.bc-risk__icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--red-50); color: var(--red); margin-bottom: 14px; }
+.bc-risk h3 { font-size: 18px; font-weight: 800; }
+.bc-risk p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.bc-live {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; justify-content: center;
+  padding: 28px; border-radius: 24px; background: var(--ink); color: #fff;
+}
+.bc-live__mark { position: absolute; width: 70%; right: -20%; top: -22%; opacity: .09; pointer-events: none; }
+.bc-live h3 { position: relative; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+.bc-live .monitor { position: relative; left: auto; right: auto; bottom: auto; width: 100%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+.bc-live p { position: relative; color: #a9adb6; font-size: 15px; }
+
+/* Tanlagich */
+.bc-picker { background: #fff; }
+.bc-picker__box { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+.bc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.bc-presets > span { font-weight: 800; font-size: 14px; color: var(--muted); margin-right: 4px; }
+.bc-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: #fff; font-weight: 800; font-size: 14px; white-space: nowrap;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+@media (hover: hover) { .bc-pill:hover { border-color: var(--text); } }
+.bc-pill.is-on { background: var(--text); border-color: var(--text); color: #fff; }
+.bc-pill small { font-size: 12px; opacity: .55; }
+.bc-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.bc-app {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 128px;
+  padding: 16px 14px 14px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--paper);
+  transition: border-color .15s, background-color .15s, transform .15s, box-shadow .15s;
+}
+.bc-app > svg { color: #3a3d44; transition: color .15s; }
+.bc-app b { font-size: 14px; font-weight: 800; line-height: 1.25; }
+.bc-app small { margin-top: auto; font-size: 12px; font-weight: 700; color: var(--muted-2); }
+@media (hover: hover) { .bc-app:hover { border-color: #c9c9c5; transform: translateY(-2px); } }
+.bc-app.is-on { background: #fff; border-color: var(--red); box-shadow: 0 12px 26px -16px rgb(226 36 38 / .7); }
+.bc-app.is-on > svg { color: var(--red); }
+.bc-app__check {
+  position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid #cfcfcb; background: #fff; color: transparent; transition: background-color .15s, border-color .15s;
+}
+.bc-app.is-on .bc-app__check { background: var(--red); border-color: var(--red); color: #fff; }
+
+.bc-switch {
+  position: relative; margin-top: 14px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px;
+  background: #fff4e0; border: 1px solid #f5ddb0; cursor: pointer;
+}
+.bc-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bc-switch__ui { position: relative; flex: none; width: 46px; height: 28px; border-radius: 99px; background: #d9d2c3; transition: background-color .2s; }
+.bc-switch__ui::after {
+  content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .2); transition: transform .2s;
+}
+.bc-switch input:checked + .bc-switch__ui { background: #d97800; }
+.bc-switch input:checked + .bc-switch__ui::after { transform: translateX(18px); }
+.bc-switch input:focus-visible + .bc-switch__ui { outline: 3px solid var(--blue); outline-offset: 2px; }
+.bc-switch b { display: block; font-size: 15px; font-weight: 800; }
+.bc-switch small { display: block; font-size: 13px; font-weight: 600; color: #8a5a10; }
+
+.bc-result {
+  position: sticky; top: calc(var(--header-h) + 16px); overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+  min-height: 440px; padding: 24px; border-radius: 24px; background: var(--ink); color: #fff;
+}
+.bc-result::before {
+  content: ''; position: absolute; width: 420px; height: 420px; right: -200px; top: -220px; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(226 36 38 / .3), transparent 70%);
+}
+.bc-result > * { position: relative; }
+.bc-result__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; }
+.bc-result__empty img { width: 92px; margin-bottom: 8px; filter: drop-shadow(0 14px 30px rgb(226 36 38 / .5)); animation: float 5s ease-in-out infinite; }
+.bc-result__empty b { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.bc-result__empty p { color: #a9adb6; max-width: 280px; }
+.bc-result__kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #ff6b6d; }
+.bc-result__product { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+.bc-result__img { display: block; overflow: hidden; border-radius: 16px; background: var(--photo); }
+.bc-result__img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; animation: pop .3s ease-out; }
+.bc-result h3 { margin-top: 8px; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+.bc-result__power { font-family: var(--display); font-weight: 600; font-size: 18px; color: #ff6b6d; }
+.bc-result__fit { margin-top: 2px; font-size: 13px; color: #a9adb6; }
+.bc-ladder { display: flex; gap: 4px; }
+.bc-ladder span {
+  flex: 1; min-width: 0; padding: 6px 0; border-radius: 8px; text-align: center;
+  font-size: 11px; font-weight: 800; background: var(--ink-3); color: #a9adb6; transition: background-color .2s, color .2s;
+}
+.bc-ladder span.is-small { opacity: .35; }
+.bc-ladder span.is-pick { background: var(--red); color: #fff; box-shadow: 0 6px 16px -6px rgb(226 36 38 / .9); }
+.bc-result__rows { margin: 0; }
+.bc-result__rows div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ink-line); font-size: 15px; }
+.bc-result__rows dt { color: #a9adb6; font-weight: 600; }
+.bc-result__rows dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.bc-meter__head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #a9adb6; }
+.bc-meter__head b { color: #fff; }
+.bc-meter__bar { height: 10px; border-radius: 99px; background: var(--ink-3); overflow: hidden; }
+.bc-meter__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22b573, #6fc3ff); transition: width .4s; }
+.bc-result__warn, .bc-result__info { display: flex; gap: 8px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; }
+.bc-result__warn { background: rgb(226 36 38 / .16); color: #ffb3b4; }
+.bc-result__warn svg { flex: none; margin-top: 1px; }
+.bc-result__info { background: rgb(255 180 60 / .12); color: #ffd28a; }
+.bc-result__actions { display: flex; gap: 8px; align-items: center; }
+.bc-result__actions .btn--block { flex: 1; width: auto; }
+.bc-result__actions .btn--sm { --h: 48px; }
+.bc-result__note { font-size: 12px; color: #8a8f99; }
+
+/* Nega RUTIM */
+.bc-why { background: var(--ink); color: #fff; overflow: hidden; }
+.bc-why__mark { position: absolute; width: 560px; max-width: 70vw; right: -120px; bottom: -150px; opacity: .06; pointer-events: none; }
+.bc-why__grid {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden;
+  border-radius: 24px; background: var(--ink-line); border: 1px solid var(--ink-line);
+}
+.bc-feat { position: relative; padding: 28px; background: var(--ink-2); transition: background-color .2s; }
+.bc-feat:hover { background: #1c1e24; }
+.bc-feat__n { position: absolute; right: 22px; top: 22px; font-family: var(--display); font-size: 14px; font-weight: 600; color: #4a4f59; }
+.bc-feat__icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; background: rgb(226 36 38 / .16); color: #ff6b6d; }
+.bc-feat h3 { font-size: 18px; font-weight: 800; }
+.bc-feat p { margin-top: 6px; color: #a9adb6; font-size: 15px; }
+
+/* Katalog */
+.bc-products { background: #fff; }
+.bc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 24px; }
+.card__price.is-set { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* Qadamlar */
+.bc-steps { background: var(--paper); }
+.bc-steps__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bc-steps__list li { position: relative; padding: 28px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+.bc-steps__list li:not(:last-child)::after {
+  content: ''; position: absolute; z-index: 1; right: -16px; top: 50%; width: 12px; height: 12px;
+  border-top: 2.5px solid var(--red); border-right: 2.5px solid var(--red); transform: translateY(-50%) rotate(45deg);
+}
+.bc-steps__num {
+  position: absolute; right: 20px; top: 10px; font-family: var(--display); font-size: 76px; font-weight: 700; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px #f1c3c4;
+}
+.bc-steps__icon {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
+  background: var(--red); color: #fff; box-shadow: 0 10px 20px -10px rgb(226 36 38 / .8);
+}
+.bc-steps__list h3 { position: relative; font-size: 18px; font-weight: 800; }
+.bc-steps__list p { position: relative; margin-top: 6px; color: var(--muted); }
+.bc-steps__cta { margin-top: 28px; display: flex; justify-content: center; }
+
+/* Savollar va ariza */
+.bc-faq { background: #fff; }
+.lead--b2c .lead__box { background: radial-gradient(760px 520px at 0% 0%, rgb(226 36 38 / .38), transparent 70%), var(--ink); }
+.lead--b2c .lead__box::after {
+  width: 460px; height: 460px; left: auto; right: -110px; top: -130px; opacity: .08;
+  background: url(/brand/mark-hd.webp) no-repeat center / contain;
+}
+.lead--b2c .lead__sub svg { color: #ff6b6d; }
+.lead--b2c .lead__perks li { color: #d6d8dd; }
+.lead--b2c .lead__perks svg { background: rgb(226 36 38 / .28); color: #ff8a8c; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .bc-apps { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .bc-hero__grid { grid-template-columns: 1fr; gap: 32px; }
+  .bc-stage { justify-self: center; max-width: 440px; }
+  .bc-problem__grid { grid-template-columns: 1fr; }
+  .bc-picker__box { grid-template-columns: 1fr; }
+  .bc-result { position: relative; top: auto; min-height: 0; }
+  .bc-result__empty { padding: 8px; }
+  .bc-why__grid { grid-template-columns: 1fr 1fr; }
+  .bc-steps__list { grid-template-columns: 1fr; gap: 16px; }
+  .bc-steps__list li:not(:last-child)::after { right: auto; left: 46px; top: auto; bottom: -15px; transform: rotate(135deg); }
+}
+
+@media (max-width: 767px) {
+  .header__switch { height: 38px; padding: 0 13px; font-size: 13px; margin-left: auto; }
+
+  /* Telefonda birinchi ekran: sarlavha → mahsulot → tugma. Tavsif va qisqa ma’lumot — pastda */
+  .bc-hero { padding: calc(var(--header-h) + 24px) 0 48px; }
+  .bc-hero__grid { gap: 0; }
+  .bc-hero__copy { display: contents; }
+  .bc-eyebrow { order: 1; font-size: 13px; margin-bottom: 12px; }
+  .bc-hero__title { order: 2; font-size: 31px; }
+  .bc-stage { order: 3; width: 100%; max-width: 330px; margin: 16px auto 0; }
+  .bc-hero__cta { order: 4; margin-top: 4px; flex-direction: column; align-items: stretch; gap: 4px; }
+  .bc-hero__cta .btn { width: 100%; }
+  .bc-hero__pick { justify-content: center; padding: 12px 0; border: 0; }
+  .bc-hero__lead { order: 5; margin-top: 16px; font-size: 16px; }
+  .bc-hero__meta { order: 6; margin-top: 16px; font-size: 13px; }
+  .bc-hero__meta li + li::before { margin: 0 9px; }
+  .bc-stage__label small { font-size: 10px; }
+  .bc-stage__label b { font-size: 16px; }
+
+  .bc-ticker { padding: 10px 0; }
+  .bc-ticker li { font-size: 13px; padding: 0 14px; gap: 10px; }
+  .bc-ticker img { width: 16px; height: 16px; }
+
+  .bc-risks { gap: 10px; }
+  .bc-risk { padding: 16px; border-radius: 18px; }
+  .bc-risk__icon { width: 42px; height: 42px; border-radius: 13px; margin-bottom: 10px; }
+  .bc-risk__icon svg { width: 21px; height: 21px; }
+  .bc-risk h3 { font-size: 15px; }
+  .bc-risk p { font-size: 13px; }
+  .bc-live { padding: 20px 16px; border-radius: 22px; gap: 14px; }
+  .bc-live h3 { font-size: 19px; }
+  .bc-live p { font-size: 14px; }
+  .bc-live .monitor { display: block; padding: 14px 16px; border-radius: 16px; }
+  .bc-live .monitor__values b { font-size: 24px; }
+  .bc-live .monitor__chart { height: 64px; margin-top: 8px; }
+  .bc-live .monitor__caption { display: block; font-size: 12px; }
+
+  .bc-presets { gap: 6px; }
+  .bc-presets > span { width: 100%; }
+  .bc-pill { height: 38px; padding: 0 14px; font-size: 13px; }
+  /* Texnika plitkalari: 2 ustun, ikon chapda — ro‘yxat qisqa va o‘qish oson */
+  .bc-apps { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bc-app {
+    display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; row-gap: 1px; align-items: center;
+    min-height: 62px; padding: 10px 12px; border-radius: 14px;
+  }
+  .bc-app > svg { grid-row: span 2; width: 26px; height: 26px; }
+  .bc-app b { font-size: 13px; align-self: end; }
+  .bc-app small { margin-top: 0; font-size: 11.5px; align-self: start; }
+  .bc-app__check { left: 26px; top: 5px; right: auto; width: 17px; height: 17px; }
+  .bc-app__check svg { width: 11px; height: 11px; }
+  .bc-app:not(.is-on) .bc-app__check { display: none; }
+  .bc-switch { padding: 12px 14px; gap: 12px; }
+  .bc-switch b { font-size: 14px; }
+  .bc-switch small { font-size: 12px; }
+  .bc-result { padding: 20px 16px; border-radius: 22px; }
+  .bc-result__product { grid-template-columns: 88px 1fr; gap: 14px; }
+  .bc-result h3 { font-size: 19px; }
+  .bc-ladder { gap: 3px; }
+  .bc-ladder span { font-size: 10px; border-radius: 6px; }
+  .bc-result__actions { flex-direction: column; align-items: stretch; }
+  .bc-result__actions .btn--block { flex: none; width: 100%; }
+  .bc-result__actions .btn--sm { --h: 44px; }
+
+  .bc-why__grid { gap: 1px; border-radius: 20px; }
+  .bc-feat { padding: 16px 14px; }
+  .bc-feat__n { display: none; }
+  .bc-feat__icon { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 12px; }
+  .bc-feat__icon svg { width: 20px; height: 20px; }
+  .bc-feat h3 { font-size: 15px; }
+  .bc-feat p { font-size: 13px; }
+
+  .bc-filters { flex-wrap: nowrap; overflow-x: auto; margin: -4px -16px 18px; padding: 0 16px 4px; scrollbar-width: none; }
+  .bc-filters::-webkit-scrollbar { display: none; }
+  .bc-pill { flex: none; }
+
+  .bc-steps__list li { padding: 20px 18px; }
+  .bc-steps__num { font-size: 60px; }
+  .bc-steps__cta .btn { width: 100%; }
+}
+
+/* Tor telefonlar: ikki ustunli kartalar o‘rniga ixcham qatorlar (ikon chapda, matn o‘ngda) */
+@media (max-width: 560px) {
+  .bc-risks { grid-template-columns: 1fr; gap: 8px; }
+  .bc-risk { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; }
+  .bc-risk__icon { grid-row: span 2; margin: 0; }
+  .bc-risk h3 { align-self: end; }
+  .bc-risk p { margin-top: 0; align-self: start; }
+
+  .bc-why__grid { grid-template-columns: 1fr; }
+  .bc-feat { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 16px; }
+  .bc-feat__icon { grid-row: span 2; margin: 0; }
+  .bc-feat h3 { align-self: end; }
+  .bc-feat p { margin-top: 0; align-self: start; }
+
+  .bc-steps__list { gap: 14px; }
+  .bc-steps__list li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 16px 18px; }
+  .bc-steps__icon { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .bc-steps__list h3 { align-self: end; font-size: 16px; padding-right: 36px; }
+  .bc-steps__list p { margin-top: 0; align-self: start; font-size: 14px; padding-right: 28px; }
+  .bc-steps__num { font-size: 46px; top: 50%; right: 14px; transform: translateY(-50%); }
+  .bc-steps__list li:not(:last-child)::after { left: 34px; bottom: -13px; }
+}
+
+@media (max-width: 380px) {
+  .bc-hero__title { font-size: 27px; }
+  .bc-app { padding: 10px; column-gap: 8px; }
+  .bc-app b { font-size: 12.5px; }
+}

@@ -48,5 +48,12 @@ function vercelProxy() {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   // PIXEL_ID (Meta Pixel) brauzerga ochiq — u maxfiy emas
-  return { plugins: [react(), leadApi(env)], envPrefix: ['VITE_', 'PIXEL_ID'], preview: { proxy: vercelProxy() } }
+  return {
+    plugins: [react(), leadApi(env)],
+    envPrefix: ['VITE_', 'PIXEL_ID'],
+    preview: { proxy: vercelProxy() },
+    // Ikki sahifa: index.html — B2B (do‘konlar, "/" va "/b2b"), b2c.html — B2C (uy uchun, "/b2c").
+    // Vercel’da /b2b va /b2c manzillari vercel.json → rewrites orqali shu fayllarga ulanadi.
+    build: { rollupOptions: { input: { main: 'index.html', b2c: 'b2c.html' } } },
+  }
 })

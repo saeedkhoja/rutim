@@ -199,7 +199,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .series__specs div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ink-line); font-size: 14px; }
 .series__specs dt { color: #8a8f99; font-weight: 600; }
 .series__specs dd { margin: 0; font-weight: 800; text-align: right; }
-.series__link { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; }
+.series__link { margin-top: auto; padding: 10px 0 4px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; }
 .series__link:hover { color: #ff6b6d; }
 .about__cta {
   position: relative; margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
@@ -323,10 +323,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius);
   overflow: hidden; border: 1px solid var(--line); transition: box-shadow .25s, transform .25s;
 }
-.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .card__media { position: relative; display: block; width: 100%; background: var(--photo); aspect-ratio: 1 / 1.1; overflow: hidden; }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.card:hover .card__media img { transform: scale(1.04); }
+/* Sensorli ekranda hover effekti "yopishib" qolmasin — faqat sichqonchali qurilmalarda */
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .card:hover .card__media img { transform: scale(1.04); }
+}
 .card__series { position: absolute; right: 10px; bottom: 10px; }
 .card__power { position: absolute; left: 10px; top: 10px; font-family: var(--display); font-size: 14px; font-weight: 600; background: var(--white); color: var(--red); padding: 4px 10px; border-radius: 999px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .card__body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -428,6 +431,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer p { max-width: 420px; }
 .footer ul { display: grid; gap: 8px; align-content: start; }
 .footer a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; }
+.footer__other { margin-top: 8px; padding: 8px 0; }
+.footer__other:hover { color: #ff6b6d; }
 .footer__bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid #1c1f25; font-size: 13px; color: #6b7079; }
 
 /* Responsive */
@@ -534,6 +539,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .who__icon { width: 40px; height: 40px; margin-bottom: 4px; }
   .who__card h3 { font-size: 15px; }
   .who__card p { font-size: 13px; }
+  .card__name { padding: 6px 0; margin: -6px 0; }
+  .card__cta { --h: 40px; }
+  .monitor__values small { font-size: 10px; }
+  .tag { font-size: 11px; }
 
   .segment { padding-bottom: 56px; }
   .segment__box { padding: 22px 18px; gap: 16px; flex-direction: column; align-items: flex-start; }
@@ -567,6 +576,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .modal { width: 100%; max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
   .modal__info { padding: 22px 16px calc(24px + env(safe-area-inset-bottom)); }
   .modal__info h3 { font-size: 22px; margin-right: 0; }
+  /* Telefonda "Narxini bilish" tugmasi oynaning pastida doim ko‘rinib turadi */
+  .modal__buy {
+    position: sticky; bottom: 0; z-index: 2; width: calc(100% + 32px);
+    margin: 18px -16px calc(-24px - env(safe-area-inset-bottom)); padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / .96); box-shadow: 0 -1px 0 var(--line);
+  }
+  .modal__buy p { margin-top: 6px; }
   .gallery { padding: 12px; }
 
   .footer__row { flex-direction: column; gap: 20px; }
@@ -580,9 +596,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .mobile-bar .btn { --h: 52px; font-size: 16px; }
 }
 
+/* Tor telefonlar: ikki ustunli kartalar o‘rniga ixcham qatorlar (ikon chapda, matn o‘ngda) */
+@media (max-width: 560px) {
+  .why__grid { grid-template-columns: 1fr; gap: 8px; }
+  .who__card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; }
+  .who__icon { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .who__card h3 { align-self: end; }
+  .who__card p { align-self: start; }
+}
+
 @media (max-width: 380px) {
   .hero__title { font-size: 24px; }
-  .why__grid { grid-template-columns: 1fr; }
+  .about__stats b { font-size: 20px; }
+  .pgrid { gap: 8px; }
+  .card__body { padding: 10px 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

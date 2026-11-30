@@ -17,7 +17,8 @@ function specRows(p) {
   return rows
 }
 
-export default function ProductModal({ model, onClose }) {
+// cta/note — tugma va izoh matni (B2B: diler narxi, B2C: uy uchun narx)
+export default function ProductModal({ model, onClose, cta = T.products.cta, note = T.modal.note }) {
   const { requestLead } = useLead()
   const p = byModel[model]
   const ref = useRef(null)
@@ -83,9 +84,9 @@ export default function ProductModal({ model, onClose }) {
 
           <div className="modal__buy">
             <button type="button" className="btn btn--primary btn--lg btn--block" onClick={ask}>
-              {T.products.cta} <Icon name="arrow" size={18} />
+              {cta} <Icon name="arrow" size={18} />
             </button>
-            <p>{T.modal.note}</p>
+            <p>{note}</p>
           </div>
         </div>
       </div>

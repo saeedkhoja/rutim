@@ -27,21 +27,26 @@ function Select({ id, value, onChange, options, placeholder, invalid }) {
 }
 
 const CITY_OPTS = CITIES.map((c) => ({ value: c.id, label: c.uz }))
-const SHOP_OPTS = T.lead.shopTypes.map((s) => ({ value: s, label: s }))
+const DEFAULT_MEDIA = ['/products/RRC95-3000VA/01-sm.webp', '/products/RRC45-10KVA/01-sm.webp']
 
-export default function LeadForm() {
+// segment: 'b2b' — do‘konlar (diler narxi), 'b2c' — uy uchun, donalab xarid.
+// L — formaning matnlari (B2B: T.lead, B2C: src/b2c/copy.js). L.shopType/L.shopTypes — ixtiyoriy tanlov maydoni.
+export default function LeadForm({ L = T.lead, segment = 'b2b', className = '' }) {
   const { prefill } = useLead()
   const [form, setForm] = useState(EMPTY)
   const [model, setModel] = useState('')
+  const [appliances, setAppliances] = useState('')
   const [errors, setErrors] = useState({})
   const [hp, setHp] = useState('')
   const [status, setStatus] = useState('idle') // idle | sending | ok | fail
-  const L = T.lead
+  const SHOP_OPTS = L.shopTypes.map((s) => ({ value: s, label: s }))
+  const media = L.media || DEFAULT_MEDIA
 
-  // Katalog/kalkulyator tugmasidan kelganda — modelni oldindan qo‘yamiz
+  // Katalog/kalkulyator/tanlagich tugmasidan kelganda — modelni (va tanlangan texnikani) oldindan qo‘yamiz
   useEffect(() => {
     if (!prefill) return
     if (prefill.model) setModel(prefill.model)
+    setAppliances(prefill.appliances || '')
     if (status !== 'sending') setStatus('idle')
   }, [prefill]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -68,22 +73,27 @@ export default function LeadForm() {
 
     setStatus('sending')
     const city = CITIES.find((c) => c.id === form.city)?.uz || form.city
+    const b2c = segment === 'b2c'
+    const type = b2c ? 'Uy uchun (B2C, donalab)' : 'Diler narxi'
     try {
       await sendLead({
         name: form.name.trim(),
         phone,
         city,
-        shopType: form.shopType,
         model: model ? byModel[model]?.name || model : '',
         page: location.href,
         utm: getUtm(),
-        // VITE_LEAD_ENDPOINT dagi eski backend shu maydonlarni majburiy talab qiladi
-        shop: form.shopType || 'Ko‘rsatilmagan',
-        type: 'Diler narxi',
+        segment,
+        ...(b2c
+          ? { purpose: form.shopType, appliances: model ? appliances : '' }
+          : { shopType: form.shopType }),
+        // Backend (VITE_LEAD_ENDPOINT) shu maydonlarni ham kutadi: shop — do‘kon turi yoki xarid maqsadi
+        shop: form.shopType || (b2c ? 'Uy uchun' : 'Ko‘rsatilmagan'),
+        type,
         lang: 'uz',
       })
       setStatus('ok')
-      track('Lead', { content_name: model || 'Diler narxi' })
+      track('Lead', { content_name: model || type })
     } catch {
       setStatus('fail')
     }
@@ -92,11 +102,12 @@ export default function LeadForm() {
   const again = () => {
     setForm(EMPTY)
     setModel('')
+    setAppliances('')
     setStatus('idle')
   }
 
   return (
-    <section className="lead" id="lead">
+    <section className={`lead ${className}`} id="lead">
       <div className="container">
         <div className="lead__box">
           <div className="lead__copy">
@@ -106,8 +117,7 @@ export default function LeadForm() {
               {L.perks.map((p) => <li key={p}><Icon name="check" size={16} strokeWidth={2.6} /> {p}</li>)}
             </ul>
             <div className="lead__media" aria-hidden="true">
-              <img src="/products/RRC95-3000VA/01-sm.webp" alt="" loading="lazy" width="480" height="640" />
-              <img src="/products/RRC45-10KVA/01-sm.webp" alt="" loading="lazy" width="480" height="640" />
+              {media.map((src) => <img key={src} src={src} alt="" loading="lazy" width="480" height="640" />)}
             </div>
           </div>
 
@@ -125,7 +135,7 @@ export default function LeadForm() {
                   <div className="sheet__model">
                     <img src={byModel[model].images[0].sm} alt="" width="480" height="640" />
                     <span><small>{L.model}</small>RUTIM {byModel[model].name}</span>
-                    <button type="button" onClick={() => setModel('')} aria-label="Modelni olib tashlash"><Icon name="x" size={16} /></button>
+                    <button type="button" onClick={() => { setModel(''); setAppliances('') }} aria-label="Modelni olib tashlash"><Icon name="x" size={16} /></button>
                   </div>
                 )}
 
