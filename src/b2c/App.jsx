@@ -4,7 +4,7 @@ import ProductModal from '../components/ProductModal'
 import LeadForm from '../components/LeadForm'
 import { Footer, MobileBar } from '../components/Chrome'
 import { C } from './copy'
-import { Faq, Hero, Picker, Problem, Products, Steps, Ticker, Why } from './Sections'
+import { Faq, Hero, Picker, Problem, Products, Steps, Why } from './Sections'
 
 const LINKS = ['picker', 'products', 'faq'].map((id) => ({ id, label: C.nav[id] }))
 
@@ -14,11 +14,10 @@ export default function App() {
 
   return (
     <>
-      <Header dark links={LINKS} cta={C.nav.cta}
+      <Header links={LINKS} cta={C.nav.cta}
         aside={<a className="header__switch" href="/b2b"><span>{C.nav.b2b}</span></a>} />
       <main>
         <Hero />
-        <Ticker />
         <Problem />
         <Picker onOpen={setActive} />
         <Why />

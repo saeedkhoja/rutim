@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { C } from './copy'
 import { T } from '../copy'
 import { CONFIG, PRICES, som } from '../config'
@@ -10,51 +10,74 @@ import { Head } from '../components/Sections'
 
 const go = (id) => (e) => { e?.preventDefault?.(); scrollToId(id) }
 
-// Mahsulot ostidagi "tok chizig‘i": chapda sakrayotgan tarmoq (qizil zigzag, doimiy oqadi),
-// o‘rtada RUTIM belgisi, o‘ngda tekis 220 V (ko‘k, ustidan yorug‘ impuls o‘tadi).
-// Zigzag 150 birlik davr bilan takrorlanadi — CSS uni bir davrga suradi, shuning uchun uzluksiz ko‘rinadi.
-const ZIG_PERIOD = [[0, 50], [12, 42], [22, 60], [34, 24], [44, 74], [56, 46], [66, 54], [78, 18], [90, 80], [102, 40], [114, 58], [126, 32], [138, 62], [150, 50]]
-const ZIG = Array.from({ length: 4 }, (_, k) =>
-  ZIG_PERIOD.map(([x, y], i) => `${k === 0 && i === 0 ? 'M' : 'L'}${x + k * 150} ${y}`).join(' ')).join(' ')
+// ─── Hero: jonli qurilma ─────────────────────────────────────────────────────
+// G‘oya: foydalanuvchi slayder bilan tarmoq kuchlanishini o‘zi o‘zgartiradi. Qurilma rasmidagi displey
+// jonlanadi: IN — tarmoq (o‘zgaradi), OUT — doim 220 V. Sahifa ochilganda slayder bir marta o‘zi
+// sekin harakatlanib ko‘rsatadi va to‘xtaydi; foydalanuvchi tegishi bilan demo o‘chadi.
+const V_MIN = 100
+const V_MAX = 270 // rasmdagi RRC95-2000VA kirishi: 95–270 V
+const DEMO_STEPS = [220, 168, 252, 187]
 
-function Wave() {
-  return (
-    <svg className="bc-wave" viewBox="0 0 600 100" aria-hidden="true">
-      <defs>
-        <clipPath id="bc-wave-in"><rect x="0" y="0" width="286" height="100" /></clipPath>
-        <linearGradient id="bc-wave-fade" x1="0" x2="1">
-          <stop offset="0" stopColor="#ff4a4d" stopOpacity="0" />
-          <stop offset=".35" stopColor="#ff4a4d" />
-        </linearGradient>
-      </defs>
-      <g clipPath="url(#bc-wave-in)">
-        <path className="bc-wave__in" d={ZIG} stroke="url(#bc-wave-fade)" />
-      </g>
-      <line className="bc-wave__out" x1="314" y1="50" x2="600" y2="50" />
-      <line className="bc-wave__pulse" x1="314" y1="50" x2="600" y2="50" />
-    </svg>
-  )
+const voltState = (v) => (v < 130 ? 'veryLow' : v < 200 ? 'low' : v <= 240 ? 'ok' : 'high')
+
+function useDemoVoltage() {
+  const [v, setV] = useState(DEMO_STEPS[0])
+  const touched = useRef(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const dur = 1000
+    const pause = 450
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
+    let raf = 0
+    let seg = 0
+    let start = 0
+    const step = (ts) => {
+      if (touched.current) return
+      if (!start) start = ts
+      const t = (ts - start) / dur
+      if (t >= 1) {
+        seg += 1
+        setV(DEMO_STEPS[seg])
+        if (seg >= DEMO_STEPS.length - 1) return
+        start = ts + pause
+      } else if (t >= 0) {
+        const a = DEMO_STEPS[seg]
+        const b = DEMO_STEPS[seg + 1]
+        setV(Math.round(a + (b - a) * ease(t)))
+      }
+      raf = requestAnimationFrame(step)
+    }
+    const timer = setTimeout(() => { raf = requestAnimationFrame(step) }, 1300)
+    return () => { clearTimeout(timer); cancelAnimationFrame(raf) }
+  }, [])
+
+  const set = (x) => { touched.current = true; setV(x) }
+  return [v, set]
 }
 
-// ─── Hero ────────────────────────────────────────────────────────────────────
-// Sodda: chapda bitta xabar va bitta asosiy tugma; o‘ngda bitta mahsulot va uning ishini ko‘rsatuvchi chiziq.
-// Elementlar navbat bilan paydo bo‘ladi (--d — kechikish), keyin faqat chiziq tinch harakatlanadi.
+const SAFE_ICONS = ['fridge', 'boiler', 'ac', 'tv']
+const pct = (v) => `${((v - V_MIN) / (V_MAX - V_MIN)) * 100}%`
+
 export function Hero() {
   const H = C.hero
+  const D = H.demo
+  const [v, setV] = useDemoVoltage()
+  const state = voltState(v)
+  const bad = state !== 'ok'
   const d = (s) => ({ '--d': `${s}s` })
 
   return (
     <section className="bc-hero" id="top">
       <div className="container bc-hero__grid">
         <div className="bc-hero__copy">
-          <p className="bc-eyebrow bc-rise" style={d(0)}><i aria-hidden="true" /> {H.eyebrow}</p>
           <h1 className="bc-hero__title">
-            <span className="bc-rise" style={d(0.08)}>{H.title1}</span>{' '}
-            <span className="accent bc-rise" style={d(0.18)}>{H.title2}</span>
+            <span className="bc-rise" style={d(0)}>{H.title1}</span>{' '}
+            <span className="accent bc-rise" style={d(0.1)}>{H.title2}</span>
           </h1>
-          <p className="bc-hero__lead bc-rise" style={d(0.3)}>{H.lead}</p>
+          <p className="bc-hero__lead bc-rise" style={d(0.22)}>{H.lead}</p>
 
-          <div className="bc-hero__cta bc-rise" id="hero-cta" style={d(0.42)}>
+          <div className="bc-hero__cta bc-rise" id="hero-cta" style={d(0.34)}>
             <a href="#lead" className="btn btn--primary btn--lg" onClick={go('lead')}>
               {H.cta} <Icon name="arrow" size={18} />
             </a>
@@ -62,44 +85,48 @@ export function Hero() {
               {H.pick} <Icon name="arrow" size={16} />
             </a>
           </div>
-
-          <ul className="bc-hero__meta bc-rise" style={d(0.54)}>
-            {H.meta.map((m) => <li key={m}>{m}</li>)}
-          </ul>
         </div>
 
-        <div className="bc-stage">
-          <div className="bc-stage__glow" aria-hidden="true" />
-          <div className="bc-stage__orb">
-            <img src="/products/RRC95-2000VA/01.webp" alt="RUTIM RRC95-2000VA stabilizatori" width="900" height="1200" fetchPriority="high" />
+        {/* Bitta yaxlit karta: tepada qurilma (displeyi jonli), pastda slayder. Hech narsa ustma-ust tushmaydi. */}
+        <div className="bc-demo">
+          <div className="bc-device-frame">
+            <div className="bc-device">
+              <div className="bc-device__view">
+                <div className="bc-device__photo">
+                  <img src="/products/RRC95-2000VA/01.webp" alt="RUTIM RRC95-2000VA stabilizatori" width="900" height="1200" fetchPriority="high" />
+                  <div className="bc-screen" aria-hidden="true">
+                    <p className={`bc-screen__in ${bad ? 'is-bad' : ''}`}><small>IN</small><b>{v}</b><i>V</i></p>
+                    <p className="bc-screen__out"><small>OUT</small><b>220</b><i>V</i></p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bc-ctrl">
+                <p className="bc-ctrl__title"><Icon name="bolt" size={16} /> {D.title}</p>
+                <div className="bc-ctrl__head">
+                  <label htmlFor="bc-volt">{D.label}</label>
+                  <b className={bad ? 'is-bad' : ''}>{v} V</b>
+                </div>
+                <input id="bc-volt" className="bc-range" type="range" min={V_MIN} max={V_MAX} step="1" value={v}
+                  onChange={(e) => setV(Number(e.target.value))} aria-valuetext={`${v} volt`} />
+                <div className="bc-ctrl__scale" aria-hidden="true">
+                  <span style={{ left: 0 }}>{V_MIN} V</span>
+                  <span style={{ left: pct(220) }}>220 V</span>
+                  <span style={{ right: 0 }}>{V_MAX} V</span>
+                </div>
+                <p className="bc-ctrl__status"><Icon name="check" size={16} strokeWidth={2.6} /> {D.status[state]}</p>
+                <div className="bc-ctrl__safe">
+                  <ul aria-hidden="true">
+                    {SAFE_ICONS.map((ic) => <li key={ic}><Icon name={ic} size={16} /></li>)}
+                  </ul>
+                  <span>{D.safe}</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="bc-stage__wave"><Wave /></div>
-          <div className="bc-stage__seal" aria-hidden="true">
-            <img src="/brand/mark.png" alt="" width="30" height="30" />
-          </div>
-          <p className="bc-stage__label bc-stage__label--in"><small>{H.waveIn.k}</small><b>{H.waveIn.v}</b></p>
-          <p className="bc-stage__label bc-stage__label--out"><small>{H.waveOut.k}</small><b>{H.waveOut.v}</b></p>
         </div>
       </div>
     </section>
-  )
-}
-
-// ─── Brend lentasi ───────────────────────────────────────────────────────────
-export function Ticker() {
-  const row = (hidden) => (
-    <ul className="bc-ticker__row" aria-hidden={hidden || undefined}>
-      {C.ticker.map((t) => (
-        <li key={t}><img src="/brand/mark.png" alt="" width="22" height="22" /> {t}</li>
-      ))}
-    </ul>
-  )
-  return (
-    <div className="bc-ticker-wrap">
-      <div className="bc-ticker">
-        <div className="bc-ticker__track">{row(false)}{row(true)}</div>
-      </div>
-    </div>
   )
 }
 
@@ -121,7 +148,6 @@ export function Problem() {
             ))}
           </div>
           <div className="bc-live">
-            <img className="bc-live__mark" src="/brand/mark-hd.webp" alt="" aria-hidden="true" width="913" height="900" loading="lazy" />
             <h3>{P.monitorTitle}</h3>
             <VoltageMonitor />
             <p>{P.monitorText}</p>
@@ -260,13 +286,11 @@ export function Why() {
   const W = C.why
   return (
     <section className="section bc-why" id="benefits">
-      <img className="bc-why__mark" src="/brand/mark-hd.webp" alt="" aria-hidden="true" width="913" height="900" loading="lazy" />
       <div className="container">
         <Head kicker={W.kicker} title={W.title} light />
         <div className="bc-why__grid">
-          {W.items.map((it, i) => (
+          {W.items.map((it) => (
             <article key={it.t} className="bc-feat">
-              <span className="bc-feat__n">{String(i + 1).padStart(2, '0')}</span>
               <span className="bc-feat__icon"><Icon name={it.icon} size={24} /></span>
               <h3>{it.t}</h3>
               <p>{it.d}</p>
@@ -342,7 +366,6 @@ export function Steps() {
         <ol className="bc-steps__list">
           {S.items.map((s, i) => (
             <li key={s.t}>
-              <span className="bc-steps__num">{i + 1}</span>
               <span className="bc-steps__icon"><Icon name={STEP_ICONS[i]} size={22} /></span>
               <h3>{s.t}</h3>
               <p>{s.d}</p>

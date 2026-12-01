@@ -1,43 +1,49 @@
-// B2C sahifa (/b2c) — uy uchun, donalab xaridorlar. Barcha matnlar shu yerda (o‘zbek, lotin).
-// Umumiy matnlar (seriyalar, xususiyatlar, "kimga mos") — src/copy.js dan olinadi.
+// B2C sahifa (/b2c): uy uchun, donalab xaridorlar. Barcha matnlar shu yerda (o‘zbek, lotin).
+// Umumiy matnlar (seriyalar, xususiyatlar, "kimga mos") src/copy.js dan olinadi.
+// Uslub: oddiy, og‘zaki o‘zbekcha. "Svet o‘chib-yonadi", "kuchlanish tushib ketadi / ko‘tarilib ketadi" deymiz;
+// "svet sakraydi", "tarmoq sakraydi" demaymiz. Tireni faqat kerak joyda ishlatamiz.
 
 export const C = {
   nav: { picker: 'Tanlash', products: 'Modellar', faq: 'Savollar', cta: 'Narxini bilish', b2b: 'Do‘konlar uchun' },
 
   hero: {
-    eyebrow: 'Uyingiz uchun stabilizator',
-    title1: 'Svet sakraydi —', //   — tire alohida qatorga tushib qolmasin
-    title2: 'texnikangiz omon qoladi.',
-    lead: 'RUTIM tarmoqdagi sakrash va pasayishlarni tekislab, uyingizga doim barqaror 220 V beradi. Muzlatgich, kotel va konditsioner kuyib qolmaydi.',
+    title1: 'Svet o‘chib‑yonsa,', // ‑ — bo‘linmaydigan defis: "o‘chib-" va "yonsa" alohida qatorga tushmasin
+    title2: 'texnikangiz himoyada.',
+    lead: 'Kuchlanish tushib ketsa ham, ko‘tarilib ketsa ham RUTIM stabilizatori uydagi tarmoqni 220 V da ushlab turadi. Muzlatgich, kotel va konditsionerni kuyib qolishdan saqlaydi.',
     cta: 'Narxini bilish',
     pick: 'Menga qaysi biri mos?',
-    meta: ['18 model', '500 VA – 30 kVA', 'Kafolat servisi RUTIM’da'],
-    // Mahsulot ostidagi chiziq: chapda — tarmoq (sakraydi), o‘rtada — RUTIM, o‘ngda — uyingizga boradigan tok
-    waveIn: { k: 'Tarmoqda', v: 'sakrash' },
-    waveOut: { k: 'Uyingizda', v: '220 V' },
+    // Jonli demo: foydalanuvchi tarmoqdagi kuchlanishni slayder bilan o‘zgartiradi, qurilma displeyida
+    // kirish raqami o‘zgaradi, chiqish esa doim 220 V. Diapazon rasmdagi RRC95-2000VA ning kirishi (95–270 V).
+    demo: {
+      title: 'Kuchlanishni o‘zgartirib ko‘ring',
+      label: 'Tarmoqdagi kuchlanish',
+      status: {
+        veryLow: 'Juda past. RUTIM baribir 220 V beradi.',
+        low: 'Kuchlanish past. RUTIM uni 220 V gacha ko‘taradi.',
+        ok: 'Kuchlanish normal. RUTIM 220 V ni ushlab turadi.',
+        high: 'Kuchlanish baland. RUTIM uni 220 V gacha tushiradi.',
+      },
+      safe: 'Uydagi texnika himoyada',
+    },
   },
 
-  ticker: ['Muzlatgich himoyada', 'Gaz kotel himoyada', 'Konditsioner himoyada', 'Barqaror 220 V', 'Televizor himoyada', 'Kompyuter himoyada', 'Suv nasosi himoyada'],
-
   problem: {
-    kicker: 'Nega kerak',
-    title: 'Kuchlanish sakrashi — uydagi ko‘rinmas xavf',
-    lead: 'Qishda tarmoq yuklanadi: kechqurun kuchlanish pasayib ketadi, svet qaytganda esa sakraydi. Birinchi bo‘lib uydagi texnika zarar ko‘radi.',
+    title: 'Kuchlanish sakrasa, avval nima buziladi?',
+    lead: 'Qishda kechqurun kuchlanish tushib ketadi, svet o‘chib-yonganda esa birdan ko‘tariladi. Bunday paytda uydagi texnika birinchi zarar ko‘radi.',
     items: [
-      { icon: 'boiler', t: 'Kotel o‘chib qoladi', d: 'Kuchlanish tushganda kotel platasi xato beradi — qish kechasi uy soviydi.' },
-      { icon: 'fridge', t: 'Muzlatgich kompressori qiziydi', d: 'Past kuchlanishda kompressor qiynalib ishlaydi va tez ishdan chiqadi.' },
-      { icon: 'tv', t: 'Platalar kuyadi', d: 'Svet qaytgandagi sakrash konditsioner, televizor va kompyuter platasini kuydiradi.' },
-      { icon: 'wallet', t: 'Ta’mir qimmatga tushadi', d: 'Kompressor yoki platani almashtirish stabilizatordan ancha qimmat bo‘lishi mumkin.' },
+      { icon: 'boiler', t: 'Kotel o‘chib qoladi', d: 'Kuchlanish tushsa, kotel platasi xato beradi va kotel to‘xtaydi. Qish kechasi uy soviydi.' },
+      { icon: 'fridge', t: 'Muzlatgich kompressori qiziydi', d: 'Past kuchlanishda kompressor qiynalib ishlaydi va tez buziladi.' },
+      { icon: 'tv', t: 'Platalar kuyadi', d: 'Svet qaytganda kuchlanish keskin ko‘tariladi. Konditsioner, televizor va kompyuter platasi shundan kuyadi.' },
+      { icon: 'wallet', t: 'Ta’mir qimmat', d: 'Kompressor yoki platani almashtirish ko‘pincha stabilizatordan qimmatga tushadi.' },
     ],
     monitorTitle: 'RUTIM qanday ishlaydi',
-    monitorText: 'Qizil chiziq — tarmoqdagi kuchlanish. Ko‘k chiziq — RUTIM’dan keyin texnikangizga boradigan kuchlanish.',
+    monitorText: 'Qizil chiziq tarmoqdagi kuchlanishni, ko‘k chiziq esa RUTIM’dan keyin texnikaga boradigan kuchlanishni ko‘rsatadi.',
   },
 
   picker: {
-    kicker: 'Tanlagich',
-    title: 'Sizga qaysi stabilizator mos? 30 soniyada bilib oling',
-    lead: 'Bir vaqtda ishlaydigan texnikani belgilang — quvvatni zaxira bilan hisoblab, mos modelni ko‘rsatamiz.',
-    presetsLabel: 'Tezkor tanlov:',
+    title: 'Uyingizga qaysi stabilizator mos?',
+    lead: 'Bir vaqtda ishlaydigan texnikani belgilang. Quvvatni zaxira bilan hisoblab, mos modelni ko‘rsatamiz.',
+    presetsLabel: 'Tez tanlash:',
     presets: [
       { id: 'boiler', t: 'Faqat kotel', items: ['boiler'] },
       { id: 'flat', t: 'Kvartira', items: ['fridge', 'tv', 'laptop', 'washer', 'bulb'] },
@@ -58,14 +64,14 @@ export const C = {
       { id: 'bulb', icon: 'bulb', t: 'Yoritish', w: 200, surge: 0 },
     ],
     low: 'Kuchlanish ko‘pincha 150 V dan pastga tushadi',
-    lowHint: 'Qishloq va hovli uylarda ko‘p uchraydi — RRC45 seriyasi 45 V dan ishlaydi.',
+    lowHint: 'Qishloq va hovli uylarda ko‘p uchraydi. Bunday joylar uchun RRC45 seriyasi bor, u 45 V dan ishlaydi.',
     empty: 'Uyingizdagi texnikani belgilang',
-    emptyText: 'Tanlaganingiz sari mos model shu yerda paydo bo‘ladi.',
+    emptyText: 'Belgilaganingiz sari mos model shu yerda chiqadi.',
     fit: 'Sizga mos',
     load: 'Texnika quvvati',
     need: 'Zaxira bilan kerak',
     usage: 'Stabilizator yuklamasi',
-    over: 'Juda katta yuklama: bir nechta stabilizator yoki 3 fazali yechim kerak bo‘lishi mumkin — mutaxassis maslahat beradi.',
+    over: 'Yuklama juda katta. Bir nechta stabilizator yoki 3 fazali yechim kerak bo‘lishi mumkin, mutaxassis maslahat beradi.',
     lowNote: 'Past kuchlanish uchun RRC45 seriyasi 5 kVA dan boshlanadi.',
     cta: 'Shu model narxini bilish',
     more: 'Batafsil',
@@ -73,22 +79,20 @@ export const C = {
   },
 
   why: {
-    kicker: 'Nega RUTIM',
-    title: 'Uyingizning tinch qo‘riqchisi',
+    title: 'Nega aynan RUTIM',
     items: [
-      { icon: 'gauge', t: 'LED displey', d: 'Kirish va chiqish kuchlanishini har doim ko‘rib turasiz.' },
-      { icon: 'clock', t: 'Tez relelik stabilizatsiya', d: 'Sakrashga bir zumda javob beradi — texnika sezmaydi ham.' },
-      { icon: 'shield', t: '4 xil himoya', d: 'Yuqori va past kuchlanish, ortiqcha yuklama, qisqa tutashuv.' },
+      { icon: 'gauge', t: 'LED displey', d: 'Kirish va chiqish kuchlanishini displeyda ko‘rib turasiz.' },
+      { icon: 'clock', t: 'Tez ishlaydi', d: 'Rele kuchlanish o‘zgarishiga bir zumda javob beradi.' },
+      { icon: 'shield', t: '4 xil himoya', d: 'Yuqori va past kuchlanish, ortiqcha yuklama va qisqa tutashuvdan.' },
       { icon: 'swap', t: 'Bypass rejimi', d: 'Kerak bo‘lsa, texnikani to‘g‘ridan-to‘g‘ri tarmoqqa ulaydi (RRC95).' },
-      { icon: 'home', t: 'Past kuchlanishga chidamli', d: 'RRC45 seriyasi kirishda 45 V gacha ishlaydi — qishloq va hovli uylar uchun.' },
-      { icon: 'wrench', t: 'Kafolat servisi RUTIM’da', d: 'Buzilsa, ovora bo‘lmaysiz — servisni o‘zimiz qilamiz.' },
+      { icon: 'home', t: 'Past kuchlanishda ham ishlaydi', d: 'RRC45 seriyasi kirishda 45 V gacha ishlaydi. Qishloq va hovli uylar uchun.' },
+      { icon: 'wrench', t: 'Servis RUTIM’ning o‘zida', d: 'Kafolat davrida buzilsa, ta’mirni o‘zimiz qilamiz.' },
     ],
   },
 
   products: {
-    kicker: 'Modellar',
-    title: 'Har bir uyga mos quvvat',
-    lead: 'Rasmni bosing — barcha rasmlar va xususiyatlarni ko‘rasiz.',
+    title: 'Barcha modellar',
+    lead: 'Rasmni bosing, barcha rasm va xususiyatlarni ko‘rasiz.',
     filters: [
       { id: 'all', t: 'Hammasi' },
       { id: 'flat', t: 'Kvartira' },
@@ -96,30 +100,28 @@ export const C = {
       { id: 'big', t: 'Katta uy, ustaxona' },
       { id: 'low', t: 'Past kuchlanish' },
     ],
-    price: 'Narxi — so‘rov bo‘yicha',
+    price: 'Narxi so‘rov bo‘yicha',
     cta: 'Narxini bilish',
     modalNote: 'Narx va yetkazish shartlarini mutaxassis aytadi',
   },
 
   steps: {
-    kicker: 'Qanday buyurtma qilinadi',
-    title: 'Uch qadam — va uyingiz himoyada',
+    title: 'Qanday buyurtma qilasiz',
     items: [
-      { t: 'Ariza qoldiring', d: 'Ism va telefon — 30 soniya.' },
+      { t: 'Ariza qoldirasiz', d: 'Ismingiz va telefon raqamingizni yozasiz.' },
       { t: 'Mutaxassis qo‘ng‘iroq qiladi', d: 'Uyingizdagi texnikaga qarab mos quvvatni tanlab beradi.' },
-      { t: 'Narx va yetkazishni kelishamiz', d: 'Qulay vaqtda buyurtmangizni rasmiylashtiramiz.' },
+      { t: 'Narx va yetkazishni kelishamiz', d: 'Qulay vaqtda buyurtmani rasmiylashtiramiz.' },
     ],
     cta: 'Ariza qoldirish',
   },
 
   faq: {
-    kicker: 'Savollar',
     title: 'Ko‘p beriladigan savollar',
     // c — src/config.js dagi CONFIG (warranty, b2cDelivery). Bo‘sh bo‘lsa, javob shu qismsiz chiqadi.
     items: [
       {
         q: 'Menga qaysi quvvat kerak?',
-        a: () => 'Bir vaqtda ishlaydigan texnika quvvatini qo‘shing va 25–30% zaxira qoldiring. Yuqoridagi tanlagich buni avtomatik hisoblaydi, mutaxassis esa telefonda aniqlab beradi.',
+        a: () => 'Bir vaqtda ishlaydigan texnika quvvatini qo‘shing va 25–30% zaxira qoldiring. Yuqoridagi tanlagich buni o‘zi hisoblaydi, mutaxassis esa telefonda aniqlab beradi.',
       },
       {
         q: 'Gaz kotel uchun qaysi biri?',
@@ -127,11 +129,11 @@ export const C = {
       },
       {
         q: 'Kuchlanish juda past tushsa-chi?',
-        a: () => 'RRC45 seriyasi kirishda 45 V gacha ishlaydi — kuchlanish juda past tushadigan qishloq va hovli uylar uchun aynan shu seriya.',
+        a: () => 'RRC45 seriyasi kirishda 45 V gacha ishlaydi. Kuchlanish juda past tushadigan qishloq va hovli uylar uchun shu seriyani tavsiya qilamiz.',
       },
       {
         q: 'Stabilizator ko‘p elektr yeydimi?',
-        a: () => 'Yo‘q. Stabilizatorning o‘zi juda kam energiya sarflaydi — masalan, RRC45 seriyasining FIK 95% dan yuqori.',
+        a: () => 'Yo‘q. Stabilizatorning o‘zi juda kam energiya sarflaydi. Masalan, RRC45 seriyasining FIK 95% dan yuqori.',
       },
       {
         q: 'Kafolat bormi?',
@@ -171,7 +173,7 @@ export const C = {
   },
 
   footer: {
-    about: 'RUTIM electric — bir fazali kuchlanish stabilizatorlari. Uyingiz texnikasini kuchlanish sakrashidan himoya qiladi.',
+    about: 'RUTIM electric: bir fazali kuchlanish stabilizatorlari. Uydagi texnikani kuchlanish sakrashidan himoya qiladi.',
     b2b: 'Do‘kon egasimisiz? Diler narxlari',
   },
 }

@@ -13,7 +13,7 @@ export const T = {
     monitorTitle: 'Tarmoq monitori',
     monitorIn: 'Kirish',
     monitorOut: 'Chiqish',
-    monitorCaption: 'Tarmoq sakraydi. Texnika — himoyada.',
+    monitorCaption: 'Kirish o‘zgarib turadi, chiqish doim 220 V.',
   },
   about: {
     kicker: 'RUTIM haqida',
